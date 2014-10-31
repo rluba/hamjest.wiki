@@ -194,13 +194,13 @@ Matches if every value in the tested array is matched by exactly one given match
 Attention: This is matcher is currently **not** [[promise aware|Asserting-asynchronously-(Hamjest-&-Promises)#promise-aware-matchers]].
 
 ### orderedBy(comparisonFunction, [orderName])
-Matches if the tested array is ordered by the relation defined by the given comparison function. The comparison function must have the form `function (a, b)` and should return `true` if `a` should precede `b` in the array. An optional order name can be provided as a second argument. If none is provided, the function name is used.
+Matches if the tested array is ordered by the relation defined by the given comparison function. The comparison function must have the form `function (a, b)` and should return `true` if `a` should precede `b` in the array. An optional order name can be provided as a second argument. If none is provided, the function name is used to describe the order.
 
-  __.assertThat([1, 2, 3], __.is(__.orderedBy(function (a, b) { return a < b; }, 'ascending'))); // Passes
-  __.assertThat([1, 2, 3], __.is(__.orderedBy(function ascending(a, b) { return a < b; }))); // Same as above
-  __.assertThat([3, 2, 1], __.is(__.orderedBy(function descending(a, b) { return a > b; }))); // Passes
+    __.assertThat([1, 2, 3], __.is(__.orderedBy(function (a, b) { return a < b; }, 'ascending'))); // Passes
+    __.assertThat([1, 2, 3], __.is(__.orderedBy(function ascending(a, b) { return a < b; }))); // Same as above
+    __.assertThat([3, 2, 1], __.is(__.orderedBy(function descending(a, b) { return a > b; }))); // Passes
 
-  __.assertThat([1, 3, 2], __.is(__.orderedBy(function ascending(a, b) { return a < b; }))); // Fails and describes that '3' and '2' are not in the desired order.
+    __.assertThat([1, 3, 2], __.is(__.orderedBy(function ascending(a, b) { return a < b; }))); // Fails and describes that '3' and '2' are not in the desired order.
 
 ## Object matchers
 ### hasProperty(name, [valueOrMatcher])
