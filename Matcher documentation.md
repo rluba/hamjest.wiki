@@ -106,7 +106,7 @@ Matches any string that is matched by the given regular expression.
     __.assertThat(score, __.matchesPattern(/\d+/));
 
 ## hasSize(valueOrMatcher)
-Matches if the string has the given size or its size matches the given matcher):
+Matches if the string has the given size or its size matches the given matcher:
 
 	__.assertThat('short', __.hasSize(5)); // Passes
 	__.assertThat('loooooooong', __.hasSize(__.greaterThan(8))); // Passes
