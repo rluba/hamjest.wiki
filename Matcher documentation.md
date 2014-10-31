@@ -4,10 +4,9 @@ All examples expect `hamjest` to be available as `__`.
 
 Many matchers take `valueOrMatcher` as an argument. If you provide a value that is not a matcher, it will be wrapped with `__.equalTo(...)`.
 
-# Builtin matchers
-## General matchers
+# General matchers
 
-### truthy()
+## truthy()
 Matches [truthy](https://developer.mozilla.org/en-US/docs/Glossary/Truthy) values:
 
 	__.assertThat({}, __.is(__.truthy())); // Passes
@@ -16,7 +15,7 @@ Matches [truthy](https://developer.mozilla.org/en-US/docs/Glossary/Truthy) value
 	__.assertThat(undefined, __.is(__.truthy())); // Fails
 	__.assertThat('', __.is(__.truthy())); // Fails
 	
-### falsy()
+## falsy()
 Matches [falsy](https://developer.mozilla.org/en-US/docs/Glossary/Falsy) values:
 
 	__.assertThat(null, __.is(__.falsy())); // Passes
@@ -25,11 +24,11 @@ Matches [falsy](https://developer.mozilla.org/en-US/docs/Glossary/Falsy) values:
 	__.assertThat('Hello', __.is(__.falsy())); // Fails
 	__.assertThat(42, __.is(__.falsy())); // Fails
 
-### anything()
+## anything()
 Matches everything. It's useful as a placeholder when implementing matchers that take optional sub-matchers (eg. `throws`, `fulfilled`, ...).
 
 
-### equalTo(value)
+## equalTo(value)
 Performs a deep comparison between the given and the tested value. See [_.isEqual](https://lodash.com/docs#isEqual) for details.
 
     __.assertThat(25, __.equalTo(25)); // Passes
@@ -40,7 +39,7 @@ Performs a deep comparison between the given and the tested value. See [_.isEqua
     __.assertThat('some value', __.equalTo({some: 'value'})); // Fails
     __.assertThat(25, __.equalTo({some: 'value'})); // Fails
 
-### strictlyEqualTo(value)
+## strictlyEqualTo(value)
 Performs strict comparison (`===`) between the given and the tested value:
 
     var anObj = {};
@@ -48,14 +47,14 @@ Performs strict comparison (`===`) between the given and the tested value:
     __.assertThat(anObj, __.strictlyEqualTo({})); // Fails
 
 
-### is(valueOrMatcher)
+## is(valueOrMatcher)
 Syntactic sugar for readable code and error descriptions. It wraps a `valueOrMatcher` and appends "is " to the description.
 
     __.assertThat({some: 'value'}, __.equalTo({some: 'value'})); // Passes
     __.assertThat({some: 'value'}, __.is(__.equalTo({some: 'value'}))); // Same as above
     __.assertThat({some: 'value'}, __.is({some: 'value'})); // Same as above
     
-### not(valueOrMatcher)
+## not(valueOrMatcher)
 Matches if the given matcher fails and vice versa. As usual, if the given value is not a matcher, it is wrapped with `equalTo`.
 
     __.assertThat(6, __.is(__.not(5))); // Passes
@@ -64,7 +63,7 @@ Matches if the given matcher fails and vice versa. As usual, if the given value 
     __.assertThat(5, __.is(__.not(5))); // Fails
     __.assertThat(5, __.is(__.not(__.greaterThan(4)))); // Fails
 
-### defined()
+## defined()
 Matches everything except `undefined`:
 
     __.assertThat('example', __.is(__.defined())); // Passes
@@ -74,39 +73,39 @@ Matches everything except `undefined`:
     __.assertThat(groundTruth, __.is(__.defined())); // Fails
 
 
-### undefined() / undef()
+## undefined() / undef()
 The opposite of `defined()`.
 
 
-## String matchers
-### containsString(string)
+# String matchers
+## containsString(string)
 Matches any string that contains the given string:
 
     __.assertThat('great value', __.containsString('great')); // Passes
 
     __.assertThat('good value', __.containsString('great')); // Fails
     
-### startsWith(string)
+## startsWith(string)
 Matches any string that starts with the given string:
 
     __.assertThat('the best player', __.startsWith('the best')); // Passes
 
     __.assertThat('almost the best player', __.startsWith('the best')); // Fails
 
-### endsWith(string)
+## endsWith(string)
 Matches any string that starts with the given string:
 
     __.assertThat('King Ludwig', __.endsWith('Ludwig')); //Passes
 
     __.assertThat('King Ludwig II', __.endsWith('Ludwig')); //Fails
     
-### matchesPattern(stringOrRegExp)
+## matchesPattern(stringOrRegExp)
 Matches any string that is matched by the given regular expression.
 
     __.assertThat(username, __.matchesPattern('[a-z]+'));
     __.assertThat(score, __.matchesPattern(/\d+/));
 
-### hasSize(valueOrMatcher)
+## hasSize(valueOrMatcher)
 Matches if the string has the given size or its size matches the given matcher):
 
 	__.assertThat('short', __.hasSize(5)); // Passes
@@ -116,8 +115,8 @@ Matches if the string has the given size or its size matches the given matcher):
 
 Can also be used for collections.
 
-## Number matchers
-### lessThan(number), lessThanOrEqualTo(number), greaterThan(number), greaterThanOrEqualTo(number)
+# Number matchers
+## lessThan(number), lessThanOrEqualTo(number), greaterThan(number), greaterThanOrEqualTo(number)
 
 Use `<`, `<=`, `>` and `>=` respectively to compare the test value to the given value.
 
@@ -125,7 +124,7 @@ Use `<`, `<=`, `>` and `>=` respectively to compare the test value to the given 
 
 	__.assertThat(4, __.lessThan(4)); // Fails
 
-### closeTo(number, delta)
+## closeTo(number, delta)
 Matches any number that is between `number - delta` and `number + delta`. Useful for matching floating point numbers.
 
     __.assertThat(1/3, __.closeTo(0.33, 0.01)); // Passes
@@ -133,10 +132,10 @@ Matches any number that is between `number - delta` and `number + delta`. Useful
     __.assertThat(actual, __.closeTo(expected, 0.001));
 
 
-## Collection matchers
+# Collection matchers
 Collection matchers can be applied to arrays and objects.
 
-### everyItem(valueOrMatcher)
+## everyItem(valueOrMatcher)
 Matches if the given matcher or value matches every item in the collection:
 
     __.assertThat([1, 2, 3], __.everItem(__.is(__.number()))); // Passes
@@ -145,7 +144,7 @@ Matches if the given matcher or value matches every item in the collection:
 
     __.assertThat([1, '2', 3], __.everItem(__.is(__.number()))); // Fails
         
-### hasSize(valueOrMatcher)
+## hasSize(valueOrMatcher)
 Matches if the collection has the given size or its size matches the given matcher:
 
 	__.assertThat([1, 2, 3, 4, 5], __.hasSize(5)); // Passes
@@ -155,8 +154,8 @@ Matches if the collection has the given size or its size matches the given match
 
 Uses [_.size](https://lodash.com/docs#size) internally. Can also be used for strings.
 
-## Array matchers
-### hasItem(valueOrMatcher)
+# Array matchers
+## hasItem(valueOrMatcher)
 Matches any array that contains at least one item that matches the given matcher (or value):
 
     __.assertThat([5, 7, 10], __.hasItem(7)); // Passes
@@ -164,7 +163,7 @@ Matches any array that contains at least one item that matches the given matcher
 
     __.assertThat([5, 7, 10], __.hasItem(__.lessThan(3))); // Fails
 
-### hasItems(valuesOrMatchers...)
+## hasItems(valuesOrMatchers...)
 Matches if every given value or matcher matches at least one item in the tested array. Additional items in the array are ignored.
 
     __.assertThat([5, 7, 10], __.hasItems(10, 7)); // Passes
@@ -173,7 +172,7 @@ Matches if every given value or matcher matches at least one item in the tested 
     __.assertThat([5, 7, 10], __.hasItems(7, 8)); // Fails
     __.assertThat([5, 7, 10], __.hasItems(__.lessThan(5), __.greaterThan(8))); // Fails
 
-### contains(valuesOrMatchers...)
+## contains(valuesOrMatchers...)
 Matches if the values in the tested array match exactly the given matcher sequence, i.e. the first matcher matches the first item, the second matcher matches the second item, etc.
 
     __.assertThat([5, 7, 10], __.contains(5, 7, 10)); // Passes
@@ -183,7 +182,7 @@ Matches if the values in the tested array match exactly the given matcher sequen
     __.assertThat([5, 7, 10, 11], __.contains(__.lessThan(7), 7, __.greaterThan(2))); // Fails because there's no value or matcher for '11'
     __.assertThat([5, 7], __.contains(__.lessThan(7), 7, __.greaterThan(2))); // Fails because there are only two items in the array but three matchers
 
-### containsInAnyOrder(valuesOrMatchers...)
+## containsInAnyOrder(valuesOrMatchers...)
 Matches if every value in the tested array is matched by exactly one given matcher or value:
 
     __.assertThat([5, 7, 10], __.containsInAnyOrder(5, 7, 10)); // Passes
@@ -195,7 +194,7 @@ Matches if every value in the tested array is matched by exactly one given match
     
 Attention: This is matcher is currently **not** [[promise aware|Hamjest-and-Promises#promise-aware-matchers]].
 
-### orderedBy(comparisonFunction, [orderName])
+## orderedBy(comparisonFunction, [orderName])
 Matches if the tested array is ordered by the relation defined by the given comparison function. The comparison function must have the form `function (a, b)` and should return `true` if `a` should precede `b` in the array. An optional order name can be provided as a second argument. If none is provided, the function name is used to describe the order.
 
     __.assertThat([1, 2, 3], __.is(__.orderedBy(function (a, b) { return a < b; }, 'ascending'))); // Passes
@@ -204,8 +203,8 @@ Matches if the tested array is ordered by the relation defined by the given comp
 
     __.assertThat([1, 3, 2], __.is(__.orderedBy(function ascending(a, b) { return a < b; }))); // Fails and describes that '3' and '2' are not in the desired order.
 
-## Object matchers
-### hasProperty(name, [valueOrMatcher])
+# Object matchers
+## hasProperty(name, [valueOrMatcher])
 Matches if the value has a property with the given name:
 
     __.assertThat({name: 'jim', age: 25}, __.hasProperty('name')); // Passes
@@ -219,7 +218,7 @@ You can provide a `valueOrMatcher` to verify the property value:
 
     __.assertThat({name: 'tom'}, __.hasProperty('name', __.startsWith('j')); // Fails
     
-### hasProperties({name: valueOrMatcher, name: valueOrMatcher, ...})
+## hasProperties({name: valueOrMatcher, name: valueOrMatcher, ...})
 Matches if the value has all specified properties and if their corresponding values match. Additional properties are ignored.
 
     __.assertThat({name: 'jim', age: 25}, __.hasProperties({name: 'jim',  age: 25})); // Passes
@@ -232,7 +231,7 @@ Matches if the value has all specified properties and if their corresponding val
 
 Failures provide a detailed description of all properties that did not match.
     
-## Function matchers
+# Function matchers
 
 ## throws([matcherOrValue])
 Assert that a function throws anything:
@@ -253,9 +252,9 @@ Assert that a function does not throw anything:
     ...
     }, __.not(__.throws()));
 
-## Type matchers
+# Type matchers
 
-### array()
+## array()
 Matches any value that is an array:
 
     __.assertThat([], __.is(__.array())); // Passes
@@ -263,7 +262,7 @@ Matches any value that is an array:
     __.assertThat({}, __.is(__.array())); // Fails
     __.assertThat('no array', __.is(__.array())); // Fails
 
-### object()
+## object()
 Matches any value that is an object (see [_.isObject](https://lodash.com/docs#isObject) for what is considered an object):
 
     __.assertThat({}, __.is(__.object())); // Passes
@@ -272,13 +271,13 @@ Matches any value that is an object (see [_.isObject](https://lodash.com/docs#is
     __.assertThat('no object', __.is(__.object())); // Fails
     __.assertThat('41', __.is(__.object())); // Fails
 
-### instanceOf(Type)
+## instanceOf(Type)
 Matches if the value is of the given type:
 
     __.assertThat(animal, __.is(__.instanceOf(Pony)));
     __.assertThat(error, __.is(__.instanceOf(AssertionError)));
     
-### bool(), date(), func(), number(), regExp(), string()
+## bool(), date(), func(), number(), regExp(), string()
 Match values of the corresponding types (using
 [_.isBoolean](https://lodash.com/docs#isBoolean),
 [_.isDate](https://lodash.com/docs#isDate),
@@ -290,23 +289,23 @@ Match values of the corresponding types (using
     __.assertThat(playerName, __.is(__.string()));
     __.assertThat(pattern, __.is(__.regExp()));
 
-### promise()
+## promise()
 Matches any value that is recognized as a promise by [Q's isPromiseAlike](https://github.com/kriskowal/q/wiki/API-Reference#qispromisealikevalue) (i.e. anything that has a `then` function):
 
     __.assertThat(Q(), __.is(__.promise())); // Passes
 
     __.assertThat({}, __.is(__.promise())); // Fails
     
-## Combining matchers
+# Combining matchers
 
-### allOf(matchers...)
+## allOf(matchers...)
 Matches if all given matchers match:
 
     __.assertThat('an expected value', __.allOf(__.containsString('expected'), __.containsString('value')); // Passes
 
     __.assertThat('another value', __.allOf(__.containsString('expected'), __.containsString('value')); // Fails
 
-### anyOf(matchers...)
+## anyOf(matchers...)
 Matches if at least one of the given matchers matches:
 
     __.assertThat('great value offer', __.anyOf(__.containsString('special'), __.containsString('great value')); // Passes
@@ -315,11 +314,11 @@ Matches if at least one of the given matchers matches:
     __.assertThat('great offer', __.anyOf(__.containsString('special'), __.containsString('great value')); // Fails
 
 
-## Promise matchers
-All promise matchers are also [[promising matchers|Asserting-asynchronously-(Hamjest-&-Promises)#promising-matchers]] by nature and therefore must be used with `promiseThat(...)`. See [[Asserting-asynchronously-(Hamjest-&-Promises)]] for details.
+# Promise matchers
+All promise matchers are also [[promising matchers|Hamjest-and-Promises#promising-matchers]] by nature and therefore must be used with `promiseThat(...)`. See [[Hamjest and Promises|Hamjest-and-Promises]] for details.
 
 
-### fulfilled([matcherOrValue]) / isFulfilledWith([matcherOrValue]) / willBe([matcherOrValue])
+## fulfilled([matcherOrValue]) / isFulfilledWith([matcherOrValue]) / willBe([matcherOrValue])
 Matches promises that will eventually be fulfilled. If a matcher or value is provided, it is used to verify the the fulfillment value:
 
     return __.promiseThat(Q(), __.is(__.fulfilled())); // Passes
@@ -335,7 +334,7 @@ Matches promises that will eventually be fulfilled. If a matcher or value is pro
     __.promiseThat(Q.reject(), __.is(__.fulfilled())); // Fails because the promise will be rejected
     __.promiseThat(Q('some value'), __.willBe('expected value'))); // Fails because the fulfillment value does not match
 
-### rejected([matcherOrValue]) / isRejectedWith([matcherOrValue])
+## rejected([matcherOrValue]) / isRejectedWith([matcherOrValue])
 Matches promises that will eventually be rejected. If a matcher or value is provided, it is used to verify the the rejection value:
 
     return __.promiseThat(Q.reject(), __.is(__.rejected())); // Passes
