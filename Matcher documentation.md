@@ -193,7 +193,7 @@ Matches if every value in the tested array is matched by exactly one given match
     __.assertThat([5, 10, 7, 6], __.containsInAnyOrder(__.lessThan(7), 7, __.greaterThan(7))); // Fails and describes that there's no matcher for '6'
     __.assertThat([7, 10], __.containsInAnyOrder(__.lessThan(7), 7, __.greaterThan(7))); // Fails and describes that 'lessThan(7)' was not matched
     
-Attention: This is matcher is currently **not** [[promise aware|Asserting-asynchronously-(Hamjest-&-Promises)#promise-aware-matchers]].
+Attention: This is matcher is currently **not** [[promise aware|Hamjest-and-Promises#promise-aware-matchers]].
 
 ### orderedBy(comparisonFunction, [orderName])
 Matches if the tested array is ordered by the relation defined by the given comparison function. The comparison function must have the form `function (a, b)` and should return `true` if `a` should precede `b` in the array. An optional order name can be provided as a second argument. If none is provided, the function name is used to describe the order.
