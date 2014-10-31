@@ -191,10 +191,16 @@ Matches if every value in the tested array is matched by exactly one given match
     __.assertThat([5, 10, 7, 6], __.containsInAnyOrder(__.lessThan(7), 7, __.greaterThan(7))); // Fails and describes that there's no matcher for '6'
     __.assertThat([7, 10], __.containsInAnyOrder(__.lessThan(7), 7, __.greaterThan(7))); // Fails and describes that 'lessThan(7)' was not matched
     
-Attention: This is matcher is **not** [promise agnostic](#promiseAgnostic).
+Attention: This is matcher is currently **not** [[promise aware|Asserting-asynchronously-(Hamjest-&-Promises)#promise-aware-matchers]].
 
-### orderedBy
-TODO
+### orderedBy(comparisonFunction, [orderName])
+Matches if the tested array is ordered by the relation defined by the given comparison function. The comparison function must have the form `function (a, b)` and should return `true` if `a` should precede `b` in the array. An optional order name can be provided as a second argument. If none is provided, the function name is used.
+
+  __.assertThat([1, 2, 3], __.is(__.orderedBy(function (a, b) { return a < b; }, 'ascending'))); // Passes
+  __.assertThat([1, 2, 3], __.is(__.orderedBy(function ascending(a, b) { return a < b; }))); // Same as above
+  __.assertThat([3, 2, 1], __.is(__.orderedBy(function descending(a, b) { return a > b; }))); // Passes
+
+  __.assertThat([1, 3, 2], __.is(__.orderedBy(function ascending(a, b) { return a < b; }))); // Fails and describes that '3' and '2' are not in the desired order.
 
 ## Object matchers
 ### hasProperty(name, [valueOrMatcher])
@@ -227,8 +233,6 @@ Failures provide a detailed description of all properties that did not match.
 ## Function matchers
 
 ## throws([matcherOrValue])
-
-
 Assert that a function throws anything:
 
     __.assertThat(function () {
@@ -310,11 +314,35 @@ Matches if at least one of the given matchers matches:
 
 
 ## Promise matchers
+All promise matchers are also [[promising matchers|Asserting-asynchronously-(Hamjest-&-Promises)#promising-matchers]] by nature and therefore must be used with `promiseThat(...)`. See [[Asserting-asynchronously-(Hamjest-&-Promises)]] for details.
 
-### rejected([matcherOrValue]) / isRejectedWith([matcherOrValue])
-TODO
 
 ### fulfilled([matcherOrValue]) / isFulfilledWith([matcherOrValue]) / willBe([matcherOrValue])
+Matches promises that will eventually be fulfilled. If a matcher or value is provided, it is used to verify the the fulfillment value:
 
-TODO
+    return __.promiseThat(Q(), __.is(__.fulfilled())); // Passes
+    return __.promiseThat(Q('fulfillment value'), __.is(__. fulfilled())); // Passes
+    return __.promiseThat(Q('fulfillment value'), __.is(__.fulfilled(__.containsString('value'))); // Passes
+    return __.promiseThat(Q('fulfillment value'), __.is(__.fulfilledWith(__.containsString('value'))); // Same as above
+    return __.promiseThat(Q('fulfillment value'), __.willBe(__.containsString('value'))); // Same as above
 
+    var deferred = Q.defer();
+    setTimeout(deferred.resolve, 1000);
+    return __.promiseThat(deferred.promise, __.is(__.fulfilled()); // Passes when the promise is fulfilled, even though it is still pending
+
+    __.promiseThat(Q.reject(), __.is(__.fulfilled())); // Fails because the promise will be rejected
+    __.promiseThat(Q('some value'), __.willBe('expected value'))); // Fails because the fulfillment value does not match
+
+### rejected([matcherOrValue]) / isRejectedWith([matcherOrValue])
+Matches promises that will eventually be rejected. If a matcher or value is provided, it is used to verify the the rejection value:
+
+    return __.promiseThat(Q.reject(), __.is(__.rejected())); // Passes
+    return __.promiseThat(Q.reject('odd reason'), __.is(__.rejected())); // Passes
+    return __.promiseThat(Q.reject('odd reason'), __.is(__.rejected(__.containsString('odd'))); // Passes
+
+    var deferred = Q.defer();
+    setTimeout(deferred.reject, 1000);
+    return __.promiseThat(deferred.promise, __.is(__.rejected()); // Passes when the promise is rejected, even though it is still pending
+
+    __.promiseThat(Q('a value'), __.is(__.rejected())); // Fails because the promise will be fulfilled
+    __.promiseThat(Q.reject('some reason'), __.is(__.rejected(__.containsString('odd'))); // Fails because the rejection value does not match
