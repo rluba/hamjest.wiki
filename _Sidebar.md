@@ -1,2 +1,2 @@
-* [[Matcher documentation|Matchers]]
+* [[Matcher documentation|Home]]
 * [[Asserting-asynchronously-(Hamjest-&-Promises)]]
