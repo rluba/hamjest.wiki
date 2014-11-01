@@ -1,5 +1,5 @@
 # Creating custom matchers
-Most assertions can be accomplished using [[existing matchers|]]. Especially [[hasProperty|]] and [[hasProperties|]] can be used to generate assertions that provide clear error descriptions if they fail:
+Most assertions can be accomplished using [[existing matchers|Matcher-documentation]]. Especially [[hasProperty|Matcher-documentation#haspropertyname-valueormatcher]] and [[hasProperties|Matcher-documentation#haspropertiesname-valueormatcher-name-valueormatcher-]] can be used to generate assertions that provide clear error descriptions if they fail:
 
 ```javascript
 var person = {name: 13};
@@ -20,7 +20,8 @@ But sometimes it can be useful to create custom matchers for common assertions t
 
 ## Matcher requirements
 A matcher must provide three methods:
-* `matches(actual)` is called with the actual value and must return a [truthy](https://developer.mozilla.org/en-US/docs/Glossary/Truthy) value if `actual` meets the expectations and a [falsy](https://developer.mozilla.org/en-US/docs/Glossary/Falsy) value otherwise. If a matcher instead returns a promise resolving to a truthy/falsy value, it is known as a [[promising matcher|Hamjest-and-Promises#promising-matchers]] and may only be used with `promiseThat`.
+* `matches(actual)` is called with the actual value given to the assertion and must return a [truthy value](https://developer.mozilla.org/en-US/docs/Glossary/Truthy) if `actual` meets the expectations and a [falsy value](https://developer.mozilla.org/en-US/docs/Glossary/Falsy) otherwise.
+    If a matcher instead returns a promise resolving to a truthy/falsy value, it is known as a _[[promising matcher|Hamjest-and-Promises#promising-matchers]]_ and may only be used with `promiseThat`.
 * `describeTo(description)` should describe the matcher expectation using the provided [[description|Description]] object.
     For example the `closeTo` matcher describes itself as:
 ```javascript
