@@ -1,4 +1,4 @@
-# Creating custom matchers
+# Writing custom matchers
 Most assertions can be accomplished using [[existing matchers|Matcher-documentation]]. Especially [[hasProperty|Matcher-documentation#haspropertyname-valueormatcher]] and [[hasProperties|Matcher-documentation#haspropertiesname-valueormatcher-name-valueormatcher-]] can be used to generate assertions that provide clear error descriptions if they fail:
 
 ```javascript
