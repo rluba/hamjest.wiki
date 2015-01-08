@@ -132,6 +132,17 @@ Matches any number that is between `number - delta` and `number + delta`. Useful
     __.assertThat(actual, __.closeTo(expected, 0.001));
 
 
+# Date matchers
+## before(date), beforeOrEqualTo(date), after(date), afterOrEqualTo(date)
+
+Use `<`, `<=`, `>` and `>=` respectively to compare the test date to the given date.
+
+	__.assertThat(new Date('2015-06-17T14:00:00'), __.after(new Date('2015-06-01T00:00:00'))); // Passes
+
+	__.assertThat(new Date('2015-06-17T14:00:00'), __.after(new Date('2015-06-17T15:00:00'))); // Fails
+
+(Available since `v2.9.0`)
+
 # Collection matchers
 Collection matchers can be applied to arrays and objects.
 
