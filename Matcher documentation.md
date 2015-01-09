@@ -149,11 +149,11 @@ Collection matchers can be applied to arrays and objects.
 ## everyItem(valueOrMatcher)
 Matches if the given matcher or value matches every item in the collection:
 
-    __.assertThat([1, 2, 3], __.everItem(__.is(__.number()))); // Passes
-    __.assertThat({math: 'A', drawing: 'A'}, __.everItem('A'))); // Passes
-    __.assertThat({math: 'A', drawing: 'A'}, __.everItem(__.is('A')))); // Same as above
+    __.assertThat([1, 2, 3], __.everyItem(__.is(__.number()))); // Passes
+    __.assertThat({math: 'A', drawing: 'A'}, __.everyItem('A'))); // Passes
+    __.assertThat({math: 'A', drawing: 'A'}, __.everyItem(__.is('A')))); // Same as above
 
-    __.assertThat([1, '2', 3], __.everItem(__.is(__.number()))); // Fails
+    __.assertThat([1, '2', 3], __.everyItem(__.is(__.number()))); // Fails
         
 ## hasSize(valueOrMatcher)
 Matches if the collection has the given size or its size matches the given matcher:
