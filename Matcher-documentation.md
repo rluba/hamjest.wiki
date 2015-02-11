@@ -15,7 +15,7 @@ Matches [truthy](https://developer.mozilla.org/en-US/docs/Glossary/Truthy) value
 	__.assertThat(undefined, __.is(__.truthy())); // Fails
 	__.assertThat('', __.is(__.truthy())); // Fails
 	
-## falsy()
+## falsy(), falsey()
 Matches [falsy](https://developer.mozilla.org/en-US/docs/Glossary/Falsy) values:
 
 	__.assertThat(null, __.is(__.falsy())); // Passes
