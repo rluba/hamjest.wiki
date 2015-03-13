@@ -115,6 +115,17 @@ Matches if the string has the given size or its size matches the given matcher:
 
 Can also be used for collections.
 
+## isEmpty()
+Shorthand for `hasSize(0)` with concise description:
+
+	__.assertThat('', __.isEmpty()); // Passes
+
+	__.assertThat('X', __.isEmpty()); // Fails
+
+Can also be used for collections.
+
+(Available since `v2.11.0`)
+
 # Number matchers
 ## lessThan(number), lessThanOrEqualTo(number), greaterThan(number), greaterThanOrEqualTo(number)
 
@@ -164,6 +175,19 @@ Matches if the collection has the given size or its size matches the given match
 	__.assertThat([], __.hasSize(__.greaterThan(8))); // Fails
 
 Uses [_.size](https://lodash.com/docs#size) internally. Can also be used for strings.
+
+## isEmpty()
+Shorthand for `hasSize(0)` with concise description:
+
+	__.assertThat([], __.isEmpty()); // Passes
+	__.assertThat({}, __.isEmpty()); // Passes
+
+	__.assertThat([''], __.isEmpty()); // Fails
+	__.assertThat({with: 'a property'}, __.isEmpty()); // Fails
+
+Can also be used for strings.
+
+(Available since `v2.11.0`)
 
 # Array matchers
 ## hasItem(valueOrMatcher)
