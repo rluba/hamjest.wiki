@@ -161,7 +161,7 @@ Matches if the collection has the given size or its size matches the given match
 	__.assertThat([1, 2, 3, 4, 5], __.hasSize(5)); // Passes
 	__.assertThat({some: 'value'}, __.hasSize(__.lessThan(3))); // Passes
 
-	__.assertThat([], __.hasSizeze(__.greaterThan(8))); // Fails
+	__.assertThat([], __.hasSize(__.greaterThan(8))); // Fails
 
 Uses [_.size](https://lodash.com/docs#size) internally. Can also be used for strings.
 
