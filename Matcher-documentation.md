@@ -76,7 +76,6 @@ Matches everything except `undefined`:
 ## undefined() / undef()
 The opposite of `defined()`.
 
-
 # String matchers
 ## containsString(string)
 Matches any string that contains the given string:
@@ -287,6 +286,35 @@ Assert that a function does not throw anything:
     ...
     }, __.not(__.throws()));
 
+## returns([matcherOrValue])
+Assert that a function returns anything (and does not throw):
+
+```Javascript
+__.assertThat(myFunction, __.returns());
+```
+
+Assert that a function returns a specific value:
+
+```Javascript
+__.assertThat(myFunction, __.returns("expected string value"));
+```
+
+Assert that a function returns a value using a matcher:
+
+```Javascript
+__.assertThat(myFunction, __.returns(__.containsString("expected"));
+```
+
+Assert that an object has a getter function that returns a specific value:
+
+```Javascript
+__.assertThat(customer, __.hasProperties({
+    getAccountNumber: __.returns(__.number())
+}));
+```
+
+(Available since v2.13.0)
+
 # Type matchers
 
 ## array()
@@ -331,6 +359,48 @@ Matches any value that is recognized as a promise by [Q's isPromiseAlike](https:
 
     __.assertThat({}, __.is(__.promise())); // Fails
     
+
+## typedError(type, messageValueOrMatcher)
+Most useful in combination with `__.throws(…)`:
+
+```Javascript
+__.assertThat(myFunction, __.throws(__.typedError(RangeError, 'value out of range')));
+```
+
+(Available since v2.13.0)
+
+# Meta-matchers
+
+## matches(value)
+
+Assert that a matcher matches a given value:
+
+```Javascript
+__. assertThat(__.containsString('value'), __.matches('some value'));
+```
+## hasDescription(valueOrMatcher)
+
+Assert that a matcher describes itself exactly like the given string:
+
+```Javascript
+__. assertThat(__.containsString('value'), __.hasDescription('a string containing "value"'));
+```
+
+Assert that a matcher's description contains a certain string:
+
+```Javascript
+__. assertThat(__.hasSize(5), __.hasDescription(__.containsString('with size <5>')));
+```
+
+## failsToMatch(value, mismatchDescriptionValueOrMatcher)
+
+Assert that a matcher does not match the given value and describes the mismatch accordingly:
+
+```Javascript
+__. assertThat(__.hasSize(5), __.failsToMatch('long string', __.containsString('size was <11>')));
+```
+
+
 # Combining matchers
 
 ## allOf(matchers...)
