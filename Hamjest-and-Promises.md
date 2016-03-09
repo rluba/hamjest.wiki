@@ -13,7 +13,7 @@ All matchers that accept sub-matchers (eg. `allOf`, `not`, `contains`, ...) acce
 # promiseThat
 You may use `promiseThat(value, matcher)` instead of `assertThat(value, matcher)` whenever you need to use a [promising matcher](#promising-matchers). (It also accepts normal matchers.)
 
-`promiseThat` returns a promise that will be fulfilled it the matcher matchers the given value. The promise will be rejected with an assertion error if the matcher does not match.
+`promiseThat` returns a promise that will be fulfilled if the matcher matchers the given value. The promise will be rejected with an assertion error if the matcher does not match.
 
 You can use `promiseThat` with promise-aware testing frameworks such as [mocha](http://mochajs.org) or [Jasmine 2.x](http://jasmine.github.io) (**not** Jasmine 1.x) by simply returning the result:
 
