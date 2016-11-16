@@ -427,9 +427,9 @@ All promise matchers are also [[promising matchers|Hamjest-and-Promises#promisin
 Matches promises that will eventually be fulfilled. If a matcher or value is provided, it is used to verify the the fulfillment value:
 
     return __.promiseThat(Q(), __.is(__.fulfilled())); // Passes
-    return __.promiseThat(Q('fulfillment value'), __.is(__. fulfilled())); // Passes
-    return __.promiseThat(Q('fulfillment value'), __.is(__.fulfilled(__.containsString('value'))); // Passes
-    return __.promiseThat(Q('fulfillment value'), __.is(__.fulfilledWith(__.containsString('value'))); // Same as above
+    return __.promiseThat(Q('fulfillment value'), __.is(__.fulfilled())); // Passes
+    return __.promiseThat(Q('fulfillment value'), __.is(__.fulfilled(__.containsString('value')))); // Passes
+    return __.promiseThat(Q('fulfillment value'), __.isFulfilledWith(__.containsString('value'))); // Same as above
     return __.promiseThat(Q('fulfillment value'), __.willBe(__.containsString('value'))); // Same as above
 
     var deferred = Q.defer();
