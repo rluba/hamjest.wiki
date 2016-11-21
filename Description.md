@@ -10,3 +10,17 @@ A `Description` object is provided to a matcher's `describeTo` and `describeMism
     description.appendList('(', ', ', ')', tuple);
     ```
 * `appendDescriptionOf(selfDescribing)`: Appends self-describing objects (i.e. anything that has a `describeTo` method, such as a matcher) to the description.
+
+* `indented(fn)` _(available since 3.0)_: Calls `fn` and increases the indentation level for everything that's appended by `fn`. Returns the result of `fn`.
+
+    This can be used to indent the description of a sub-matcher to make it easier to decipher complex messages:
+    
+    ````JavaScript
+    …
+    describeMismatch(actual, description) {
+        description.append('My submatcher thinks something went wrong: ');
+	return description.indented(() => mySubMatcher.describeMismatch(actual, description));
+    }
+    ````
+
+    If `fn` returns a promise, everything that's appended to `description` until the promise is resolved/rejected will be indented.
