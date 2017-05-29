@@ -265,6 +265,8 @@ Matches if the value has all specified properties and if their corresponding val
 
 Failures provide a detailed description of all properties that did not match.
     
+_New in 3.0:_ Both `hasProperty` and `hasProperties` have a verbose mode – enabled with __.hasProperties(…).verbose() – that appends a description of the whole object after the mismatch description. Useful for debugging failing tests that receive totally unexpected object types.
+
 # Function matchers
 
 ## throws([matcherOrValue])
