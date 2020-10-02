@@ -238,7 +238,7 @@ Matches if the tested array is ordered by the relation defined by the given comp
     __.assertThat([1, 3, 2], __.is(__.orderedBy(function ascending(a, b) { return a < b; }))); // Fails and describes that '3' and '2' are not in the desired order.
 
 # Object matchers
-## hasProperty(name, [valueOrMatcher])
+## hasProperty(nameOrPath, [valueOrMatcher])
 Matches if the value has a property with the given name:
 
     __.assertThat({name: 'jim', age: 25}, __.hasProperty('name')); // Passes
@@ -251,6 +251,10 @@ You can provide a `valueOrMatcher` to verify the property value:
     __.assertThat({name: 'jim'}, __.hasProperty('name', __.startsWith('j')); // Passes
 
     __.assertThat({name: 'tom'}, __.hasProperty('name', __.startsWith('j')); // Fails
+
+And you can provide a path to the property, instead of a single name: 
+
+    __.assertThat({name: 'jim', age: 25, pet: {type: 'cat', age: 7}, __.hasProperty('pet.age', __.greaterThan(5))); // Passes
     
 ## hasProperties({name: valueOrMatcher, name: valueOrMatcher, ...})
 Matches if the value has all specified properties and if their corresponding values match. Additional properties are ignored.
