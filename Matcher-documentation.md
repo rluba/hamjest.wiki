@@ -254,7 +254,10 @@ You can provide a `valueOrMatcher` to verify the property value:
 
 And you can provide a path to the property, instead of a single name: 
 
-    __.assertThat({name: 'jim', age: 25, pet: {type: 'cat', age: 7}, __.hasProperty('pet.age', __.greaterThan(5))); // Passes
+    //… either as a string with dots:
+    __.assertThat({name: 'jim', age: 25, pet: {type: 'cat', age: 7}, __.hasProperty('pet.age', __.greaterThan(5)));
+    //… or as an array – in case your properties already contain dots:
+    __.assertThat({name: 'jim', age: 25, "pet.withdot": {type: 'cat', age: 7}, __.hasProperty(['pet.withdot', 'age'], __.greaterThan(5)));
     
 ## hasProperties({name: valueOrMatcher, name: valueOrMatcher, ...})
 Matches if the value has all specified properties and if their corresponding values match. Additional properties are ignored.
